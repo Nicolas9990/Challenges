@@ -10,11 +10,11 @@ export default defineConfig({
       registerType: "autoUpdate",
 
       manifest: {
-        name: "Lista de Contactos",
-        short_name: "Contactos",
-        description: "Aplicación para administrar contactos",
-        theme_color: "#ffffff",
-        background_color: "#ffffff",
+        name: "Ruteo · Recorridos inteligentes",
+        short_name: "Ruteo",
+        description: "Registra y explora tus recorridos con los sensores de tu dispositivo.",
+        theme_color: "#f7f9fc",
+        background_color: "#f7f9fc",
         display: "standalone",
 
         icons: [

@@ -1,19 +1,34 @@
-# React + Vite
+# Ruteo · Challenge 9
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Aplicación React para consultar el mapa, registrar recorridos y aprovechar los sensores disponibles en el navegador del dispositivo.
 
-Currently, two official plugins are available:
+## Ejecutar
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+npm install
+npm run dev
+```
 
-## React Compiler
+La geolocalización y la cámara necesitan un contexto seguro (`localhost` o HTTPS) y autorización del usuario. El navegador o el dispositivo puede no exponer todos los sensores; en ese caso, la app muestra su estado como no disponible.
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+## Funciones
 
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
+- Mapa interactivo con OpenStreetMap y ubicación actual.
+- Registro GPS en vivo, distancia, duración y detección de movimiento.
+- Avisos cuando se pierde la conexión, hay varios minutos sin movimiento o se detecta velocidad alta.
+- Parada y guardado automático al llegar al 15 % de batería (si el navegador expone Battery Status API).
+- Historial local de hasta 30 recorridos y exportación a JSON.
+- Foto tomada desde el dispositivo con fecha y coordenadas marcadas; se puede descargar.
+- Búsqueda de lugares cercanos y consulta de dirección mediante OpenCage.
 
-## Expanding the Oxlint configuration
+## OpenCage
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+1. Crea una clave en [opencagedata.com](https://opencagedata.com/).
+2. Pulsa el engranaje en la app, pega la clave y guárdala. La app la mantiene en el almacenamiento local de ese navegador.
+3. Consulta tu ubicación y busca categorías como `parques`, `cafés` o `farmacias`.
+
+También puedes definir `VITE_OPENCAGE_API_KEY` en un archivo `.env.local` antes de iniciar Vite. Las llamadas al servicio se hacen desde el cliente; para una entrega pública, restringe la clave por dominio desde OpenCage.
+
+## Datos y permisos
+
+Los recorridos se guardan en `localStorage` y no se envían a un servidor. El mapa usa teselas públicas de OpenStreetMap. La búsqueda de lugares y direcciones envía la consulta, las coordenadas y la clave a OpenCage cuando el usuario la solicita. Los permisos de ubicación, movimiento, cámara y notificaciones se solicitan al usar cada función.
