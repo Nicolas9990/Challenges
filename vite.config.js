@@ -10,11 +10,11 @@ export default defineConfig({
       registerType: "autoUpdate",
 
       manifest: {
-        name: "Lista de Contactos",
-        short_name: "Contactos",
-        description: "Aplicación para administrar contactos",
-        theme_color: "#ffffff",
-        background_color: "#ffffff",
+        name: "Gifario",
+        short_name: "Gifario",
+        description: "Busca y explora GIFs para compartir el momento perfecto.",
+        theme_color: "#fbfaff",
+        background_color: "#fbfaff",
         display: "standalone",
 
         icons: [

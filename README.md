@@ -1,19 +1,28 @@
-# React + Vite
+# Gifario · Challenge 10
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Buscador responsive de GIFs conectado a GIPHY. React usa `fetch` desde un servicio compartido y un hook cancela las solicitudes anteriores cuando cambia la búsqueda o se desmonta la vista.
 
-Currently, two official plugins are available:
+## Iniciar
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. Crea una cuenta y una app en [GIPHY Developers](https://developers.giphy.com/).
+2. Copia `.env.example` como `.env.local`.
+3. Pega tu API key en `VITE_GIPHY_API_KEY`.
+4. Instala dependencias e inicia Vite:
 
-## React Compiler
+   ```bash
+   npm install
+   npm run dev
+   ```
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+Reinicia Vite después de cambiar `.env.local`. No publiques `.env.local`; el archivo ya está excluido de Git.
 
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
+## Incluye
 
-## Expanding the Oxlint configuration
+- Búsqueda por palabra o frase en el endpoint Search de GIPHY.
+- Resultados paginados con carga incremental.
+- Rating `g`, idioma español y URL de búsqueda correctamente codificada.
+- Estados de carga, sin resultados, clave faltante, error HTTP, límite de solicitudes y pérdida de conexión.
+- Cancelación de la solicitud previa al iniciar otra búsqueda.
+- Diseño adaptable a móvil y escritorio.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+La API key de GIPHY se usa desde el cliente, como requiere el endpoint Search. No se incluyó ninguna clave en el repositorio; la búsqueda funcionará después de configurar `.env.local`.
