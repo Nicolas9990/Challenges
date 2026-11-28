@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Campus Cuida</string>
+    <string name="title_activity_main">Campus Cuida</string>
+    <string name="package_name">com.campuscuida.app</string>
+    <string name="custom_url_scheme">com.campuscuida.app</string>
+</resources>
